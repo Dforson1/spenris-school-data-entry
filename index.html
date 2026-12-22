@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spenris School Data Entry — ระบบบันทึกคะแนนและเวลาเรียน (Windows)</title>
+  <meta name="description" content="Spenris School Data Entry is a fast, offline bilingual (English & Thai) Windows desktop app for teachers to manage grades, bulk copy-paste scores, QR attendance check-in, printable transcripts, and Excel/JSON backups." />
+  <meta name="keywords" content="Spenris, School Data Entry, ระบบบันทึกคะแนน, ระบบเช็คชื่อ, QR attendance, gradebook Windows, teacher software Thailand, โปรแกรมบันทึกคะแนนนักเรียน" />
+  <meta name="author" content="Daniel Spencer Forson" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spenris School Data Entry — ระบบบันทึกคะแนนและเวลาเรียน" />
+  <meta property="og:description" content="Offline bilingual Windows desktop gradebook & QR attendance system built for teachers. Try free for 3 days." />
+  <meta property="og:image" content="screenshots/hero.png" />
+
+  <!-- SoftwareApplication SEO Schema (Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Spenris School Data Entry",
+    "alternateName": "ระบบบันทึกคะแนนและเวลาเรียน Spenris",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "EducationalApplication",
+    "inLanguage": ["en", "th"],
+    "softwareVersion": "1.0",
+    "description": "Offline bilingual (English and Thai) Windows desktop application for school teachers featuring spreadsheet-style grading, bulk copy-paste entry, QR code student attendance check-in, printable transcripts, and Excel/JSON backup.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "THB",
+      "description": "3-day free trial; full lifetime device license available"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Spencer Forson",
+      "email": "danielforson1@gmail.com"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --green-dark: #059669;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Sarabun", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      display: inline-block;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #082f49; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 auto 18px;
+      max-width: 820px;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--green); color: #022c22; }
+    .btn-primary:hover { background: var(--green-dark); color: #fff; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero-meta { font-size: 0.85rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title {
+      font-size: 1.75rem;
+      text-align: center;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    /* Steps & Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .contact-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .contact-pill strong { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Spenris School Data Entry</span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-th" onclick="setLang('th')">ไทย</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge" data-en="Windows 10 / 11 • Offline-First • EN &amp; ไทย" data-th="Windows 10 / 11 • ใช้งานออฟไลน์ • ไทยและอังกฤษ">
+          Windows 10 / 11 • Offline-First • EN &amp; ไทย
+        </div>
+        <h1
+          data-en="Fast, Reliable Gradebook &amp; QR Attendance for Teachers"
+          data-th="ระบบบันทึกคะแนนและเวลาเรียนที่รวดเร็ว ใช้งานง่ายสำหรับครู">
+          Fast, Reliable Gradebook &amp; QR Attendance for Teachers
+        </h1>
+        <p class="subtitle"
+          data-en="Spenris School Data Entry is a standalone Windows desktop app built to replace messy spreadsheets with bulk copy-paste grading, instant QR student check-in, printable transcripts, and automatic local backups."
+          data-th="Spenris School Data Entry เป็นโปรแกรม Windows แบบติดตั้งในเครื่อง ออกแบบมาเพื่อช่วยให้ครูบันทึกคะแนน คัดลอกและวางข้อมูลจำนวนมาก เช็คชื่อนักเรียนด้วย QR Code พิมพ์ใบรายงานผล และสำรองข้อมูลอัตโนมัติ">
+          Spenris School Data Entry is a standalone Windows desktop app built to replace messy spreadsheets with bulk copy-paste grading, instant QR student check-in, printable transcripts, and automatic local backups.
+        </p>
+        <div class="cta-row">
+          <!-- Replace href with your GitHub Releases .exe download URL -->
+          <a href="#download" class="btn btn-primary" data-en="Download for Windows (3-Day Trial)" data-th="ดาวน์โหลดสำหรับ Windows (ทดลองใช้ 3 วัน)">
+            Download for Windows (3-Day Trial)
+          </a>
+          <a href="#features" class="btn btn-secondary" data-en="Explore Features" data-th="ดูความสามารถทั้งหมด">
+            Explore Features
+          </a>
+        </div>
+        <div class="hero-meta" data-en="Version 1.0 • No cloud subscription required • Data stays on your PC" data-th="เวอร์ชัน 1.0 • ไม่ต้องสมัครรายเดือน • ข้อมูลจัดเก็บอย่างปลอดภัยในเครื่องของคุณ">
+          Version 1.0 • No cloud subscription required • Data stays on your PC
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title" data-en="Built for Real Classroom Workflows" data-th="ออกแบบมาเพื่อการทำงานจริงของครู">
+          Built for Real Classroom Workflows
+        </h2>
+        <p class="section-sub"
+          data-en="Everything you need to record scores, track attendance, and export clean reports—even without internet."
+          data-th="ครบทุกเครื่องมือสำหรับบันทึกคะแนน เช็คเวลาเรียน และส่งออกรายงาน แม้ไม่มีอินเทอร์เน็ต">
+          Everything you need to record scores, track attendance, and export clean reports—even without internet.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3 data-en="Spreadsheet-Style Grading" data-th="กรอกคะแนนแบบตาราง">Spreadsheet-Style Grading</h3>
+            <p data-en="Navigate with arrow keys, enter scores rapidly, and bulk copy-paste entire columns directly from Excel." data-th="เลื่อนช่องด้วยปุ่มลูกศร กรอกคะแนนรวดเร็ว และคัดลอกวางข้อมูลทั้งคอลัมน์จาก Excel ได้ทันที">
+              Navigate with arrow keys, enter scores rapidly, and bulk copy-paste entire columns directly from Excel.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3 data-en="QR Code Attendance" data-th="เช็คชื่อด้วย QR Code">QR Code Attendance</h3>
+            <p data-en="Let students scan a live QR code with a 4-digit class PIN to check in from their phones, with automatic LAN Wi-Fi backup." data-th="ให้นักเรียนสแกน QR Code พร้อมรหัส PIN 4 หลักเพื่อเช็คชื่อจากมือถือ พร้อมระบบสำรองผ่าน Wi-Fi ในห้องเรียน">
+              Let students scan a live QR code with a 4-digit class PIN to check in from their phones, with automatic LAN Wi-Fi backup.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💾</div>
+            <h3 data-en="Excel &amp; JSON Auto-Backup" data-th="ส่งออก Excel และสำรองข้อมูลอัตโนมัติ">Excel &amp; JSON Auto-Backup</h3>
+            <p data-en="Export formatted .xlsx/.xls workbooks and keep rolling local JSON backups safely stored in AppData." data-th="ส่งออกไฟล์ Excel (.xlsx/.xls) และจัดเก็บไฟล์สำรอง JSON ย้อนหลังอัตโนมัติในเครื่องของคุณ">
+              Export formatted .xlsx/.xls workbooks and keep rolling local JSON backups safely stored in AppData.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🖨️</div>
+            <h3 data-en="Printable Transcripts &amp; Bilingual UI" data-th="พิมพ์ใบรายงานผลและรองรับ 2 ภาษา">Printable Transcripts &amp; Bilingual UI</h3>
+            <p data-en="Switch smoothly between English and Thai interfaces and print clean, ready-to-share student reports." data-th="สลับภาษาไทยและอังกฤษได้ทันที พร้อมพิมพ์รายงานผลการเรียนที่จัดหน้าเรียบร้อย">
+              Switch smoothly between English and Thai interfaces and print clean, ready-to-share student reports.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="contact-box">
+          <h2 class="section-title" style="margin-bottom:8px;" data-en="Get Spenris for Your School" data-th="รับโปรแกรมและรหัสเปิดใช้งาน">
+            Get Spenris for Your School
+          </h2>
+          <p style="color:var(--muted); margin:0;"
+            data-en="Try Spenris School Data Entry free for 3 days. Ready for a full device license or need support? Contact the developer directly."
+            data-th="ทดลองใช้งานฟรี 3 วัน หากต้องการซื้อรหัสเปิดใช้งานถาวรสำหรับเครื่อง หรือสอบถามการใช้งาน ติดต่อผู้พัฒนาได้โดยตรง">
+            Try Spenris School Data Entry free for 3 days. Ready for a full device license or need support? Contact the developer directly.
+          </p>
+          <div class="contact-grid">
+            <a class="contact-pill" href="mailto:danielforson1@gmail.com"><strong>Email:</strong> danielforson1@gmail.com</a>
+            <a class="contact-pill" href="tel:+66627012941"><strong>Phone:</strong> +66627012941</a>
+            <span class="contact-pill"><strong>LINE ID:</strong> Dforson1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Daniel Spencer Forson • Spenris School Data Entry
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-th").classList.toggle("active", lang === "th");
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        el.innerHTML = el.getAttribute("data-" + lang);
+      });
+    }
+  </script>
+</body>
+</html>
